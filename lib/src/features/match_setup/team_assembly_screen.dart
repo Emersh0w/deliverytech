@@ -16,11 +16,6 @@ class TeamAssemblyScreenState extends State<TeamAssemblyScreen> {
   List<Player> teamA = [];
   List<Player> teamB = [];
 
-  @override
-  void initState() {
-    super.initState();
-  }
-
   void _autoAssignTeams() {
     setState(() {
       widget.selectedPlayers.shuffle(Random());
@@ -38,9 +33,10 @@ class TeamAssemblyScreenState extends State<TeamAssemblyScreen> {
           const SizedBox(height: 8),
           Expanded(
             child: DragTarget<Player>(
-              onWillAccept: (player) => !team.contains(player),
-              onAccept: (player) {
+              onWillAcceptWithDetails: (details) => !team.contains(details.data),
+              onAcceptWithDetails: (details) {
                 setState(() {
+                  final player = details.data;
                   teamA.remove(player);
                   teamB.remove(player);
                   team.add(player);
@@ -48,17 +44,36 @@ class TeamAssemblyScreenState extends State<TeamAssemblyScreen> {
               },
               builder: (context, candidateData, rejectedData) {
                 return Card(
-                  color: Theme.of(context).colorScheme.surfaceVariant,
+                  color: Theme.of(context).colorScheme.surfaceContainerHighest,
                   child: ListView.builder(
                     itemCount: team.length,
                     itemBuilder: (context, index) {
                       final player = team[index];
                       return Draggable<Player>(
                         data: player,
-                        feedback: CircleAvatar(child: Text(player.name.isNotEmpty ? player.name[0] : 'J')),
+                        feedback: CircleAvatar(
+                          child: Text(
+                            player.name.isNotEmpty ? player.name[0] : 'J',
+                          ),
+                        ),
+                        childWhenDragging: Opacity(
+                          opacity: 0.5,
+                          child: ListTile(
+                            title: Text(player.name),
+                            leading: CircleAvatar(
+                              child: Text(
+                                player.name.isNotEmpty ? player.name[0] : 'J',
+                              ),
+                            ),
+                          ),
+                        ),
                         child: ListTile(
                           title: Text(player.name),
-                          leading: CircleAvatar(child: Text(player.name.isNotEmpty ? player.name[0] : 'J')),
+                          leading: CircleAvatar(
+                            child: Text(
+                              player.name.isNotEmpty ? player.name[0] : 'J',
+                            ),
+                          ),
                         ),
                       );
                     },
@@ -74,6 +89,12 @@ class TeamAssemblyScreenState extends State<TeamAssemblyScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // Initially, you might want to auto-assign teams if they are empty.
+    if (teamA.isEmpty && teamB.isEmpty && widget.selectedPlayers.isNotEmpty) {
+      // Post-frame callback to avoid calling setState during build.
+      WidgetsBinding.instance.addPostFrameCallback((_) => _autoAssignTeams());
+    }
+    
     return Scaffold(
       appBar: AppBar(
         title: const Text('Montagem dos Times'),
@@ -85,7 +106,8 @@ class TeamAssemblyScreenState extends State<TeamAssemblyScreen> {
               onPressed: () {
                 Navigator.of(context).push(
                   MaterialPageRoute(
-                    builder: (context) => GameScreen(teamA: teamA, teamB: teamB),
+                    builder: (context) =>
+                        GameScreen(teamA: teamA, teamB: teamB),
                   ),
                 );
               },
