@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:myapp/src/features/players/player_provider.dart';
 import 'package:myapp/src/features/players/players_screen.dart';
@@ -7,12 +6,7 @@ import 'package:myapp/src/features/match_setup/match_setup_screen.dart';
 import 'package:myapp/src/features/history/history_screen.dart';
 
 void main() {
-  runApp(
-    ChangeNotifierProvider(
-      create: (context) => PlayerProvider(),
-      child: const MyApp(),
-    ),
-  );
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -20,41 +14,66 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-
-    return MaterialApp(
-      title: 'Organizador de Partidas',
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.green,
-          brightness: Brightness.dark,
-          error: Colors.red,
-          onSecondary: Colors.yellow,
+    return ChangeNotifierProvider(
+      create: (context) => PlayerProvider(),
+      child: MaterialApp(
+        title: 'Match Organizer',
+        theme: ThemeData(
+          brightness: Brightness.light,
+          primaryColor: Colors.green,
+          colorScheme: ColorScheme.fromSeed(
+            seedColor: Colors.green,
+            brightness: Brightness.light,
+            primary: Colors.green,
+          ),
+          appBarTheme: const AppBarTheme(
+            backgroundColor: Colors.white,
+            foregroundColor: Colors.black,
+            elevation: 1,
+            shadowColor: Colors.black26,
+          ),
+          scaffoldBackgroundColor: const Color(0xFFF5F5F5), // Um cinza muito claro
+          cardTheme: CardThemeData(
+            elevation: 1,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+          ),
+          floatingActionButtonTheme: const FloatingActionButtonThemeData(
+            backgroundColor: Colors.green,
+            foregroundColor: Colors.white,
+          ),
+          elevatedButtonTheme: ElevatedButtonThemeData(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.green,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 20),
+            ),
+          ),
+          useMaterial3: true,
         ),
-        textTheme: GoogleFonts.robotoTextTheme(textTheme).copyWith(
-          displayLarge: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-          bodyLarge: const TextStyle(fontSize: 16),
-        ),
+        home: const MainNavigator(),
       ),
-      home: const MainScreen(),
     );
   }
 }
 
-class MainScreen extends StatefulWidget {
-  const MainScreen({super.key});
+class MainNavigator extends StatefulWidget {
+  const MainNavigator({super.key});
 
   @override
-  State<MainScreen> createState() => _MainScreenState();
+  MainNavigatorState createState() => MainNavigatorState();
 }
 
-class _MainScreenState extends State<MainScreen> {
+class MainNavigatorState extends State<MainNavigator> {
   int _selectedIndex = 0;
 
   static const List<Widget> _widgetOptions = <Widget>[
-    PlayersScreen(),
     MatchSetupScreen(),
+    PlayersScreen(),
     HistoryScreen(),
   ];
 
@@ -73,12 +92,12 @@ class _MainScreenState extends State<MainScreen> {
       bottomNavigationBar: BottomNavigationBar(
         items: const <BottomNavigationBarItem>[
           BottomNavigationBarItem(
-            icon: Icon(Icons.people),
-            label: 'Jogadores',
+            icon: Icon(Icons.sports_soccer),
+            label: 'Nova Partida',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.add_circle_outline),
-            label: 'Nova Partida',
+            icon: Icon(Icons.people),
+            label: 'Jogadores',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.history),
@@ -86,7 +105,6 @@ class _MainScreenState extends State<MainScreen> {
           ),
         ],
         currentIndex: _selectedIndex,
-        selectedItemColor: Colors.green,
         onTap: _onItemTapped,
       ),
     );
