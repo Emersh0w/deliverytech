@@ -7,6 +7,23 @@ import 'add_edit_player_screen.dart';
 class PlayersScreen extends StatelessWidget {
   const PlayersScreen({super.key});
 
+  void _navigateAndHandlePlayer(BuildContext context, {Player? player}) async {
+    final result = await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (context) => AddEditPlayerScreen(player: player),
+      ),
+    );
+
+    if (result != null && result is Player) {
+      final provider = Provider.of<PlayerProvider>(context, listen: false);
+      if (player != null) {
+        provider.updatePlayer(result);
+      } else {
+        provider.addPlayer(result);
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -66,13 +83,7 @@ class PlayersScreen extends StatelessWidget {
                       );
                     },
                   ),
-                  onTap: () {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (context) => AddEditPlayerScreen(player: player),
-                      ),
-                    );
-                  },
+                  onTap: () => _navigateAndHandlePlayer(context, player: player),
                 ),
               );
             },
@@ -80,13 +91,7 @@ class PlayersScreen extends StatelessWidget {
         },
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (context) => const AddEditPlayerScreen(),
-            ),
-          );
-        },
+        onPressed: () => _navigateAndHandlePlayer(context),
         backgroundColor: Theme.of(context).colorScheme.primary,
         child: const Icon(Icons.add),
       ),
