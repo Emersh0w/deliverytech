@@ -1,11 +1,10 @@
 class Player {
   final int? id;
+  final String? photoPath;
   final String name;
   final int? jerseyNumber;
-  final String? position;
-  final String? photoPath;
-  final int? skillLevel;
-  final bool isHousePlayer;
+  final String? position; // Goleiro, Volante, Meia, Atancante, Lateral, Zagueiro
+  final String? ticket; // Mensalista, Convidado, Avulso 
 
   Player({
     this.id,
@@ -13,8 +12,7 @@ class Player {
     this.jerseyNumber,
     this.position,
     this.photoPath,
-    this.skillLevel,
-    this.isHousePlayer = false,
+    this.ticket,
   });
 
   // Convert a Player object into a Map object.
@@ -25,8 +23,7 @@ class Player {
       'jerseyNumber': jerseyNumber,
       'position': position,
       'photoPath': photoPath,
-      'skillLevel': skillLevel,
-      'isHousePlayer': isHousePlayer ? 1 : 0,
+      'ticket': ticket,
     };
   }
 
@@ -38,8 +35,7 @@ class Player {
       jerseyNumber: map['jerseyNumber'],
       position: map['position'],
       photoPath: map['photoPath'],
-      skillLevel: map['skillLevel'],
-      isHousePlayer: map['isHousePlayer'] == 1,
+      ticket: map['ticket'],
     );
   }
 }

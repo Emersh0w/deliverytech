@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:myapp/src/features/players/player_provider.dart';
 import 'package:myapp/src/shared/models/player_model.dart';
 import 'add_edit_player_screen.dart';
+import 'player_card.dart';
 
 class PlayersScreen extends StatelessWidget {
   const PlayersScreen({super.key});
@@ -43,46 +44,14 @@ class PlayersScreen extends StatelessWidget {
             );
           }
           return ListView.builder(
+            padding: const EdgeInsets.all(8),
             itemCount: provider.players.length,
             itemBuilder: (context, index) {
               Player player = provider.players[index];
-              return Card(
-                margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                child: ListTile(
-                  leading: CircleAvatar(
-                    child: Text(player.name.isNotEmpty ? player.name[0] : 'J'),
-                  ),
-                  title: Text(player.name, style: const TextStyle(fontWeight: FontWeight.bold)),
-                  subtitle: Text('Camisa: ${player.jerseyNumber ?? 'N/A'} - Posição: ${player.position ?? 'N/A'}'),
-                  trailing: IconButton(
-                    icon: const Icon(Icons.delete, color: Colors.red),
-                    onPressed: () {
-                      showDialog(
-                        context: context,
-                        builder: (BuildContext ctx) {
-                          return AlertDialog(
-                            title: const Text('Confirmar Exclusão'),
-                            content: Text('Tem certeza que deseja excluir o jogador ${player.name}?'),
-                            actions: <Widget>[
-                              TextButton(
-                                child: const Text('Cancelar'),
-                                onPressed: () {
-                                  Navigator.of(ctx).pop();
-                                },
-                              ),
-                              TextButton(
-                                child: const Text('Excluir', style: TextStyle(color: Colors.red)),
-                                onPressed: () {
-                                  provider.deletePlayer(player.id!);
-                                  Navigator.of(ctx).pop();
-                                },
-                              ),
-                            ],
-                          );
-                        },
-                      );
-                    },
-                  ),
+              return Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4.0),
+                child: PlayerCard(
+                  player: player,
                   onTap: () => _navigateAndHandlePlayer(context, player: player),
                 ),
               );

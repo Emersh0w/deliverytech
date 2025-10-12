@@ -18,8 +18,7 @@ class AddEditPlayerScreenState extends State<AddEditPlayerScreen> {
   int? _jerseyNumber;
   String? _position;
   File? _photo;
-  int _skillLevel = 3;
-  bool _isHousePlayer = false;
+  String? _ticket;
 
   final List<String> _positions = [
     'Goleiro',
@@ -30,6 +29,8 @@ class AddEditPlayerScreenState extends State<AddEditPlayerScreen> {
     'Atacante'
   ];
 
+  final List<String> _ticketTypes = ['Mensalista', 'Convidado', 'Avulso'];
+
   @override
   void initState() {
     super.initState();
@@ -37,8 +38,7 @@ class AddEditPlayerScreenState extends State<AddEditPlayerScreen> {
       _name = widget.player!.name;
       _jerseyNumber = widget.player!.jerseyNumber;
       _position = widget.player!.position;
-      _skillLevel = widget.player!.skillLevel!;
-      _isHousePlayer = widget.player!.isHousePlayer;
+      _ticket = widget.player!.ticket;
       if (widget.player!.photoPath != null) {
         _photo = File(widget.player!.photoPath!);
       }
@@ -63,8 +63,7 @@ class AddEditPlayerScreenState extends State<AddEditPlayerScreen> {
         jerseyNumber: _jerseyNumber,
         position: _position,
         photoPath: _photo?.path,
-        skillLevel: _skillLevel,
-        isHousePlayer: _isHousePlayer,
+        ticket: _ticket,
       );
       Navigator.of(context).pop(newPlayer);
     }
@@ -129,27 +128,21 @@ class AddEditPlayerScreenState extends State<AddEditPlayerScreen> {
                     }).toList(),
                   ),
                   const SizedBox(height: 24),
-                  const Text('Nível de Habilidade', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-                  Slider(
-                    value: _skillLevel.toDouble(),
-                    min: 1,
-                    max: 5,
-                    divisions: 4,
-                    label: _skillLevel.toString(),
-                    onChanged: (value) {
+                  DropdownButtonFormField<String>(
+                    value: _ticket,
+                    decoration: const InputDecoration(labelText: 'Ingresso'),
+                    items: _ticketTypes.map((String value) {
+                      return DropdownMenuItem<String>(
+                        value: value,
+                        child: Text(value),
+                      );
+                    }).toList(),
+                    onChanged: (newValue) {
                       setState(() {
-                        _skillLevel = value.toInt();
+                        _ticket = newValue;
                       });
                     },
-                  ),
-                  SwitchListTile(
-                    title: const Text('Jogador da Casa'),
-                    value: _isHousePlayer,
-                    onChanged: (value) {
-                      setState(() {
-                        _isHousePlayer = value;
-                      });
-                    },
+                    onSaved: (value) => _ticket = value,
                   ),
                 ],
               ),

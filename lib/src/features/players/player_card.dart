@@ -1,7 +1,6 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:myapp/src/shared/models/player_model.dart';
-import 'package:myapp/src/shared/services/database_service.dart';
 
 class PlayerCard extends StatelessWidget {
   const PlayerCard({
@@ -12,15 +11,6 @@ class PlayerCard extends StatelessWidget {
 
   final Player player;
   final VoidCallback? onTap;
-
-  // Helper to get the first position from the enum by its ID
-  PlayerPosition? _getPositionById(int id) {
-    try {
-      return PlayerPosition.values.firstWhere((pos) => pos.id == id);
-    } catch (e) {
-      return null;
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -41,10 +31,10 @@ class PlayerCard extends StatelessWidget {
               CircleAvatar(
                 radius: 35,
                 backgroundColor: Colors.grey.shade200,
-                backgroundImage: player.photoUrl != null && player.photoUrl!.isNotEmpty
-                    ? CachedNetworkImageProvider(player.photoUrl!)
+                backgroundImage: player.photoPath != null && player.photoPath!.isNotEmpty
+                    ? FileImage(File(player.photoPath!))
                     : null,
-                child: player.photoUrl == null || player.photoUrl!.isEmpty
+                child: player.photoPath == null || player.photoPath!.isEmpty
                     ? const Icon(Icons.person, size: 35, color: Colors.grey)
                     : null,
               ),
@@ -65,47 +55,37 @@ class PlayerCard extends StatelessWidget {
                     ),
                     const Divider(height: 12, thickness: 1),
                     // Chips Row
-                    Wrap(
-                      spacing: 8.0,
-                      runSpacing: 4.0,
+                    Row(
                       children: [
                         // Position Chip
-                        StreamBuilder<List<Map<String, dynamic>>>(
-                          stream: DatabaseService.instance.getPlayerPositionsStream(player.id!),
-                          builder: (context, snapshot) {
-                            if (snapshot.hasData && snapshot.data!.isNotEmpty) {
-                              final firstPositionId = snapshot.data!.first['position_id'] as int;
-                              final position = _getPositionById(firstPositionId);
-                              if (position != null) {
-                                return Chip(
-                                  label: Text(position.name),
-                                  backgroundColor: const Color(0xFF4A80F0),
-                                  labelStyle: const TextStyle(color: Colors.white, fontWeight: FontWeight.w500),
-                                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                                  visualDensity: VisualDensity.compact,
-                                );
-                              }
-                            }
-                            return const SizedBox.shrink(); // Return empty if no position
-                          },
-                        ),
-                        // Shirt Number Chip
-                        if (player.shirtNumber != null)
+                        if (player.position != null)
                           Chip(
-                            label: Text('#${player.shirtNumber}'),
+                            label: Text(player.position!),
+                            backgroundColor: const Color(0xFF4A80F0),
+                            labelStyle: const TextStyle(color: Colors.white, fontWeight: FontWeight.w500),
+                            padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                            visualDensity: VisualDensity.compact,
+                          ),
+                        const SizedBox(width: 8),
+                        // Shirt Number Chip
+                        if (player.jerseyNumber != null)
+                          Chip(
+                            label: Text('#${player.jerseyNumber}'),
                             backgroundColor: Colors.grey.shade300,
                             labelStyle: const TextStyle(color: Colors.black87),
                             padding: const EdgeInsets.symmetric(horizontal: 8.0),
                             visualDensity: VisualDensity.compact,
                           ),
+                        const SizedBox(width: 8),
                         // Subscription Type Chip
-                        Chip(
-                          label: Text(player.subscriptionType.displayName),
-                          backgroundColor: Colors.grey.shade300,
-                          labelStyle: const TextStyle(color: Colors.black87),
-                           padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                           visualDensity: VisualDensity.compact,
-                        ),
+                        if (player.ticket != null)
+                          Chip(
+                            label: Text(player.ticket!),
+                            backgroundColor: Colors.grey.shade300,
+                            labelStyle: const TextStyle(color: Colors.black87),
+                            padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                            visualDensity: VisualDensity.compact,
+                          ),
                       ],
                     ),
                   ],
