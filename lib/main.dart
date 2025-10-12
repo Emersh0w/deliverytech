@@ -3,7 +3,6 @@ import 'package:provider/provider.dart';
 import 'package:myapp/src/features/players/player_provider.dart';
 import 'package:myapp/src/features/players/players_screen.dart';
 import 'package:myapp/src/features/match_setup/match_setup_screen.dart';
-import 'package:myapp/src/features/history/history_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -74,7 +73,6 @@ class MainNavigatorState extends State<MainNavigator> {
   static const List<Widget> _widgetOptions = <Widget>[
     MatchSetupScreen(),
     PlayersScreen(),
-    HistoryScreen(),
   ];
 
   void _onItemTapped(int index) {
@@ -86,26 +84,30 @@ class MainNavigatorState extends State<MainNavigator> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(
-        child: _widgetOptions.elementAt(_selectedIndex),
-      ),
-      bottomNavigationBar: BottomNavigationBar(
-        items: const <BottomNavigationBarItem>[
-          BottomNavigationBarItem(
-            icon: Icon(Icons.sports_soccer),
-            label: 'Nova Partida',
+      body: Row(
+        children: <Widget>[
+          NavigationRail(
+            selectedIndex: _selectedIndex,
+            onDestinationSelected: _onItemTapped,
+            labelType: NavigationRailLabelType.all,
+            destinations: const <NavigationRailDestination>[
+              NavigationRailDestination(
+                icon: Icon(Icons.sports_soccer),
+                label: Text('Nova Partida'),
+              ),
+              NavigationRailDestination(
+                icon: Icon(Icons.people),
+                label: Text('Jogadores'),
+              ),
+            ],
           ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.people),
-            label: 'Jogadores',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.history),
-            label: 'Histórico',
+          const VerticalDivider(thickness: 1, width: 1),
+          Expanded(
+            child: Center(
+              child: _widgetOptions.elementAt(_selectedIndex),
+            ),
           ),
         ],
-        currentIndex: _selectedIndex,
-        onTap: _onItemTapped,
       ),
     );
   }
