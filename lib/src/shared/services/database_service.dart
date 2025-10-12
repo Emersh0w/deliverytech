@@ -1,6 +1,8 @@
+import 'package:flutter/services.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
 import 'package:myapp/src/shared/models/player_model.dart';
+import 'package:csv/csv.dart';
 
 class DatabaseService {
   // Singleton pattern
@@ -41,6 +43,24 @@ class DatabaseService {
         }
       },
     );
+  }
+
+  Future<void> importPlayersFromCsv() async {
+    final db = await database;
+    final String csvData = await rootBundle.loadString('assets/players.csv');
+    final List<List<dynamic>> csvTable = const CsvToListConverter().convert(csvData, eol: '\n');
+
+    // Skip header row
+    for (var i = 1; i < csvTable.length; i++) {
+      final row = csvTable[i];
+      final player = Player(
+        jerseyNumber: row[0] != null ? int.tryParse(row[0].toString()) : null,
+        name: row[1] ?? '',
+        ticket: row[2] ?? '',
+        position: row[3] ?? '',
+      );
+      await insertPlayer(player);
+    }
   }
 
   Future<void> insertPlayer(Player player) async {

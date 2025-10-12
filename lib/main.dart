@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:myapp/src/features/players/player_provider.dart';
-import 'package:myapp/src/features/players/players_screen.dart';
-import 'package:myapp/src/features/match_setup/match_setup_screen.dart';
+import 'package:myapp/src/features/home/home_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -54,60 +53,7 @@ class MyApp extends StatelessWidget {
           ),
           useMaterial3: true,
         ),
-        home: const MainNavigator(),
-      ),
-    );
-  }
-}
-
-class MainNavigator extends StatefulWidget {
-  const MainNavigator({super.key});
-
-  @override
-  MainNavigatorState createState() => MainNavigatorState();
-}
-
-class MainNavigatorState extends State<MainNavigator> {
-  int _selectedIndex = 0;
-
-  static const List<Widget> _widgetOptions = <Widget>[
-    MatchSetupScreen(),
-    PlayersScreen(),
-  ];
-
-  void _onItemTapped(int index) {
-    setState(() {
-      _selectedIndex = index;
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Row(
-        children: <Widget>[
-          NavigationRail(
-            selectedIndex: _selectedIndex,
-            onDestinationSelected: _onItemTapped,
-            labelType: NavigationRailLabelType.all,
-            destinations: const <NavigationRailDestination>[
-              NavigationRailDestination(
-                icon: Icon(Icons.sports_soccer),
-                label: Text('Nova Partida'),
-              ),
-              NavigationRailDestination(
-                icon: Icon(Icons.people),
-                label: Text('Jogadores'),
-              ),
-            ],
-          ),
-          const VerticalDivider(thickness: 1, width: 1),
-          Expanded(
-            child: Center(
-              child: _widgetOptions.elementAt(_selectedIndex),
-            ),
-          ),
-        ],
+        home: const HomeScreen(),
       ),
     );
   }

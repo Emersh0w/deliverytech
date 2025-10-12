@@ -9,7 +9,15 @@ class PlayerProvider with ChangeNotifier {
   List<Player> get players => _players;
 
   PlayerProvider() {
-    loadPlayers();
+    _initialize();
+  }
+
+  Future<void> _initialize() async {
+    final players = await _databaseService.getPlayers();
+    if (players.isEmpty) {
+      await _databaseService.importPlayersFromCsv();
+    }
+    await loadPlayers();
   }
 
   Future<void> loadPlayers() async {

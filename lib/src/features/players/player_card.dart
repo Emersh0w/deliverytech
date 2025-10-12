@@ -62,7 +62,10 @@ class PlayerCard extends StatelessWidget {
                           Chip(
                             label: Text(player.position!),
                             backgroundColor: const Color(0xFF4A80F0),
-                            labelStyle: const TextStyle(color: Colors.white, fontWeight: FontWeight.w500),
+                            labelStyle: const TextStyle(
+                              color: Colors.white, 
+                              fontWeight: FontWeight.w500
+                              ),
                             padding: const EdgeInsets.symmetric(horizontal: 8.0),
                             visualDensity: VisualDensity.compact,
                           ),
