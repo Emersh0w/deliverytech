@@ -46,7 +46,6 @@ class DatabaseService {
   }
 
   Future<void> importPlayersFromCsv() async {
-    final db = await database;
     final String csvData = await rootBundle.loadString('assets/players.csv');
     final List<List<dynamic>> csvTable = const CsvToListConverter().convert(csvData, eol: '\n');
 

@@ -16,6 +16,7 @@ class PlayersScreen extends StatelessWidget {
     );
 
     if (result != null && result is Player) {
+      if (!context.mounted) return;
       final provider = Provider.of<PlayerProvider>(context, listen: false);
       if (player != null) {
         provider.updatePlayer(result);

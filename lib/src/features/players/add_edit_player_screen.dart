@@ -161,7 +161,7 @@ class AddEditPlayerScreenState extends State<AddEditPlayerScreen> {
         color: Theme.of(context).scaffoldBackgroundColor,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.1),
+            color: Colors.black.withAlpha(25),
             spreadRadius: 1,
             blurRadius: 3,
             offset: const Offset(0, -1), // changes position of shadow
